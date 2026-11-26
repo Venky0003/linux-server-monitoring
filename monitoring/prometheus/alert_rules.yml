@@ -1,0 +1,59 @@
+groups:
+  - name: linux-server-alerts
+    rules:
+
+      # High CPU utilization
+      - alert: HighCPUUsage
+        expr: |
+          100 - (
+            avg by(instance) (
+              rate(node_cpu_seconds_total{mode="idle"}[5m])
+            ) * 100
+          ) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU utilization detected"
+          description: "CPU usage on {{ $labels.instance }} is above 80%."
+
+      # High memory utilization
+      - alert: HighMemoryUsage
+        expr: |
+          (
+            1 -
+            (
+              node_memory_MemAvailable_bytes /
+              node_memory_MemTotal_bytes
+            )
+          ) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory utilization detected"
+          description: "Memory usage on {{ $labels.instance }} is above 80%."
+
+      # High disk utilization
+      - alert: HighDiskUsage
+        expr: |
+          100 * (
+            1 -
+            (
+              node_filesystem_avail_bytes{
+                mountpoint="/",
+                fstype="ext4"
+              }
+              /
+              node_filesystem_size_bytes{
+                mountpoint="/",
+                fstype="ext4"
+              }
+            )
+          ) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk utilization detected"
+          description: "Root filesystem usage on {{ $labels.instance }} is above 80%."

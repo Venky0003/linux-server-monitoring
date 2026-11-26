@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+.env.*
+
+# Runtime logs
+logs/
+scripts/logs/
+*.log
+*.log.*
+
+# OS and editor files
+.DS_Store
+.vscode/
+
+# SMTP credentials
+secrets/
+
+# Test coverage data
+.coverage
+htmlcov/
+monitoring/alertmanager/alertmanager.yml
